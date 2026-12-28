@@ -57,11 +57,14 @@ export function directJourneys(feeds, from, to, day, after = 0) {
     for (const feed of feedsOnDay(feeds, serviceDay)) {
       const active = new Set(Object.keys(feed.services).filter(id => isActive(feed, id, serviceDay)));
       if (!active.size) continue;
+      const maxStops = feed.stopLimits?.[from]?.[to] ?? Infinity;
       for (const [trip, service, route, headsign, end, terminalHubs, events, pattern] of feed.trips) {
         if (!active.has(service)) continue;
         const [short, long] = feed.routes[route];
         let board = null;
-        for (const [seq, stop, arrival, departure, flags, stopHeadsign] of events) {
+        let boardIndex;
+        for (const [seq, stop, arrival, departure, flags, stopHeadsign, stopIndex] of events) {
+          if (board && stopIndex - boardIndex > maxStops) board = null;
           const point = feed.stops[stop];
           if (board && (flags & 2) && point[4].includes(to) && arrival + offset >= board.dep) {
             const item = { ...board, id: feed.id + '/' + trip + '/' + serviceDay, arr: arrival + offset,
@@ -75,6 +78,7 @@ export function directJourneys(feeds, from, to, day, after = 0) {
           const dep = departure + offset;
           if (!board && (flags & 1) && point[4].includes(from) && dep >= after && dep < 86400) {
             board = {board: point, boardSeq: seq, dep, headsign: stopHeadsign};
+            boardIndex = stopIndex;
           }
         }
       }

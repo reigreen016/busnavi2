@@ -43,6 +43,20 @@ test('乗降不可を除き、同じ目的地を終点とする便を事例集�
   assert.deepEqual(caseEvidence(buses), {platforms: [], signs: 0});
 });
 
+test('対象区間では停車順の番号に欠番があっても4つ目までを案内する', () => {
+  const limited = {
+    ...feed,
+    stopLimits: {origin: {destination: 4}},
+    trips: [
+      ['short', 'daily', 'r', '', 65, [], [[10, 'a', 36000, 36000, 1, '', 0], [60, 'b', 36300, 36300, 2, '', 4]]],
+      ['long', 'daily', 'r', '', 75, [], [[10, 'a', 36600, 36600, 1, '', 0], [70, 'b', 37200, 37200, 2, '', 5]]]
+    ]
+  };
+  const search = data => directJourneys([data], 'origin', 'destination', '2026-11-30');
+  assert.deepEqual(search(limited).map(bus => bus.dep), [36000]);
+  assert.deepEqual(search({...limited, stopLimits: {}}).map(bus => bus.dep), [36000, 36600]);
+});
+
 test('同じ配信系列で改正日以降は新しいダイヤを優先する', () => {
   const previous = {...feed, id: 'before', series: 'region'};
   const revision = {...feed, id: 'after', series: 'region', from: '20261128'};

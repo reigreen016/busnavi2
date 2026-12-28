@@ -1,4 +1,4 @@
-import {clockSeconds, dateShift, directJourneys, feedsOnDay, japanNow, showTime} from './journeys.mjs';
+import {clockSeconds, dateShift, directJourneys, feedsOnDay, japanNow, showTime} from './journeys.mjs?v=2';
 import {createJourneyMap, platformLabel} from './journey-map.mjs';
 
 const el = id => document.getElementById(id);
@@ -29,7 +29,8 @@ function link(label, url) {
 }
 
 async function loadFile(file) {
-  const response = await fetch('data/' + file + '.json');
+  const version = file === 'hiroshima' || file === 'cases' ? '?v=2' : '';
+  const response = await fetch('data/' + file + '.json' + version);
   if (!response.ok) throw new Error(file + ': ' + response.status);
   return response.json();
 }

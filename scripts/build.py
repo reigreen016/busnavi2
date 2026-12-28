@@ -82,9 +82,13 @@ def extract(path, city, source):
         frequency = {row['trip_id'] for row in rows(archive, 'frequencies')}
         selected = defaultdict(list)
         ends = {}
+        stop_limits = city.get('stopLimits')
+        sequences = defaultdict(list)
         for row in rows(archive, 'stop_times'):
             trip_id = row['trip_id']
             seq = int(row['stop_sequence'])
+            if stop_limits:
+                sequences[trip_id].append(seq)
             stop_id = row['stop_id']
             if trip_id not in ends or seq > ends[trip_id][0]:
                 ends[trip_id] = (seq, stop_id)
@@ -121,6 +125,10 @@ def extract(path, city, source):
                     pickup_hubs |= stop_hubs
             if not useful:
                 continue
+            if stop_limits:
+                stop_order = {seq: index for index, seq in enumerate(sorted(sequences[trip_id]))}
+                for event in events:
+                    event.append(stop_order[event[0]])
             if service not in used_services:
                 rule = calendar.get(service)
                 used_services[service] = [
@@ -144,6 +152,7 @@ def extract(path, city, source):
             'series': source.get('series', source['id']),
             'from': first, 'to': last, 'stops': used_stops,
             'services': used_services, 'routes': route_labels, 'trips': result,
+            **({'stopLimits': stop_limits} if stop_limits else {}),
             'geometry': extract_geometry(archive, rows, trips, result, places, stops, routes),
         }
 

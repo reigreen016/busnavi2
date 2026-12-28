@@ -1,6 +1,7 @@
 [
   {
     "id": "hiroshima",
+    "stopLimits": {"station": {"kamiya": 4, "hatcho": 4}},
     "name": "広島",
     "region": "中国",
     "hubs": [

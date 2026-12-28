@@ -9,7 +9,7 @@
   --blue: #24569d;
   --blue-wash: #edf3fc;
   --orange: #a85429;
-  font-family: Helvetica, Arial, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  font-family: "Inter", "Noto Sans JP", "Hiragino Sans", system-ui, sans-serif;
   font-size: 15px;
 }
 * { box-sizing: border-box; }
