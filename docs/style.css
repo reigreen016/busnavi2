@@ -64,7 +64,8 @@ main { padding-block: 18px 24px; }
 .result-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 12px; flex-wrap: wrap; margin-bottom: 9px; }
 .result-head h2 { margin: 0; font-size: clamp(19px, 2.5vw, 28px); font-weight: 600; line-height: 1.3; }
 .result-head h2 span { color: var(--muted); margin-inline: .28em; font-weight: 400; }
-.search-time, .count { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.search-time, .count { color: var(--muted); font-size: 11px; }
+.count { font-variant-numeric: tabular-nums; }
 .workspace { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 15px; }
 .departures, .map-panel { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
 .map-panel { grid-column: 1; grid-row: 1; overflow: hidden; }
@@ -92,7 +93,7 @@ main { padding-block: 18px 24px; }
 }
 .ride:hover, .ride[aria-pressed="true"] { background: var(--blue-wash); }
 .ride[aria-pressed="true"] { box-shadow: inset 2px 0 var(--blue); }
-.ride-time, .ride-duration, .platform { font-variant-numeric: tabular-nums; }
+.platform { font-variant-numeric: tabular-nums; }
 .ride-time { font-size: 24px; line-height: 1.1; font-weight: 400; }
 .ride-duration { text-align: right; font-size: 13px; }
 .ride-time small, .ride-duration small { display: block; color: var(--muted); font-size: 10px; line-height: 1.3; }
