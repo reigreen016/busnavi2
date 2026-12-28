@@ -1,0 +1,59 @@
+name: Refresh GTFS and publish Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '27 19 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refresh static GTFS
+        if: github.event_name != 'push'
+        run: |
+          python3 scripts/refresh_gtfs.py
+          node scripts/cases.mjs
+      - name: Check schedules and the app
+        run: node --test scripts/*.test.mjs
+      - name: Commit updated timetable
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" != push ]; then
+            git add -- docs/data
+            if ! git diff --cached --quiet; then
+              git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Refresh published GTFS schedules"
+              git push origin HEAD:main
+            fi
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v4
+        id: deployment

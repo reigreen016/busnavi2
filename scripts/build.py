@@ -63,6 +63,10 @@ def extract(path, city, source):
         end_days += [max(days) for days in exceptions.values()]
         first = info.get('feed_start_date') or min(start_days, default='')
         last = info.get('feed_end_date') or max(end_days, default='')
+        if source.get('validFrom'):
+            first = max(first, source['validFrom'])
+        if source.get('validTo'):
+            last = min(last, source['validTo'])
         if not first or not last or first > last:
             raise ValueError(f"{source['id']}: no validity interval")
 
@@ -150,6 +154,7 @@ def extract(path, city, source):
         return {
             **{key: source[key] for key in ('id', 'name', 'url', 'license')},
             'series': source.get('series', source['id']),
+            **({'overlay': True} if source.get('overlay') else {}),
             'from': first, 'to': last, 'stops': used_stops,
             'services': used_services, 'routes': route_labels, 'trips': result,
             **({'stopLimits': stop_limits} if stop_limits else {}),
@@ -161,6 +166,19 @@ def write_json(path, data):
     temp = path.with_suffix('.tmp')
     temp.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     temp.replace(path)
+
+
+def stop_features(city, feed):
+    for stop_id, (name, platform, lat, lon, places) in feed['stops'].items():
+        yield {
+            'type': 'Feature', 'id': f"{city['id']}:{feed['id']}:{stop_id}",
+            'geometry': {'type': 'Point', 'coordinates': [lon, lat]},
+            'properties': {
+                'city': city['name'], 'stop': name, 'platform': platform,
+                'hubs': ', '.join(places), 'provider': feed['name'],
+                'source': feed['url'], 'license': feed['license']
+            }
+        }
 
 
 def main():
@@ -188,16 +206,7 @@ def main():
         catalog.append({**meta, 'hubs': hubs})
         cities[city['id']] = feeds
         for feed in feeds:
-            for stop_id, (name, platform, lat, lon, places) in feed['stops'].items():
-                features.append({
-                    'type': 'Feature', 'id': f"{city['id']}:{feed['id']}:{stop_id}",
-                    'geometry': {'type': 'Point', 'coordinates': [lon, lat]},
-                    'properties': {
-                        'city': city['name'], 'stop': name, 'platform': platform,
-                        'hubs': ', '.join(places), 'provider': feed['name'],
-                        'source': feed['url'], 'license': feed['license']
-                    }
-                })
+            features.extend(stop_features(city, feed))
     output = ROOT / 'docs' / 'data'
     output.mkdir(parents=True, exist_ok=True)
     for city_id, feeds in cities.items():

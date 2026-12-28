@@ -323,6 +323,17 @@
         "url": "https://www.tokachibus.jp/rosenbus/opendata/",
         "license": "提供元の公開条件",
         "download": "https://www.tokachibus.jp/download/20261013GTFS-dia.zip"
+      },
+      {
+        "id": "tokachi-new-year-2027",
+        "name": "十勝バス",
+        "url": "https://www.tokachibus.jp/rosenbus/opendata/",
+        "license": "提供元の公開条件",
+        "download": "https://www.tokachibus.jp/download/20261214GTFS-dia-nenmatsu.zip",
+        "validFrom": "20261229",
+        "validTo": "20270103",
+        "series": "tokachi",
+        "overlay": true
       }
     ],
     "default": [
@@ -835,6 +846,15 @@
         "url": "https://matsue-bus.jp/opendata",
         "license": "提供元の公開条件",
         "download": "https://matsuekk.rgr.jp/wp-content/uploads/2026/10/GTFS1101-2.zip"
+      },
+      {
+        "id": "matsue-new-year-2027",
+        "name": "松江市交通局・一畑バス",
+        "url": "https://matsue-bus.jp/opendata",
+        "license": "提供元の公開条件",
+        "download": "https://matsue-bus.jp/wp-content/uploads/2026/12/GTFS20261230.zip",
+        "series": "matsue",
+        "overlay": true
       }
     ],
     "default": [

@@ -65,12 +65,19 @@ test('同じ配信系列で改正日以降は新しいダイヤを優先する',
   assert.deepEqual(feedsOnDay([previous, revision, other], '2026-11-28'), [revision, other]);
 });
 
+test('期限切れの新ダイヤを旧版で補わず、期間限定ダイヤの終了後は通常ダイヤに戻る', () => {
+  const regular = {...feed, id: 'regular', series: 'region', from: '20261101', to: '20261231'};
+  const temporary = {...regular, id: 'temporary', from: '20261201', to: '20261203'};
+  assert.deepEqual(feedsOnDay([regular, temporary], '2026-12-04'), []);
+  assert.deepEqual(feedsOnDay([regular, {...temporary, overlay: true}], '2026-12-04'), [regular]);
+});
+
 const read = name => JSON.parse(readFileSync(new URL('../docs/data/' + name + '.json', import.meta.url), 'utf8'));
 const catalog = read('catalog');
 for (const region of catalog.cities) {
   test(region.name + 'の初期検索', () => {
     const feeds = read(region.id);
-    const rows = directJourneys(feeds, ...region.default, catalog.built);
+    const rows = directJourneys(feeds, ...region.default, catalog.sampleDate || catalog.built);
     assert.ok(rows.length > 0);
     for (const bus of rows) {
       assert.ok(bus.board[4].includes(region.default[0]));

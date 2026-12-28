@@ -41,12 +41,14 @@ export function feedsOnDay(feeds, day) {
   const date = day.replaceAll('-', '');
   const groups = new Map();
   for (const feed of feeds) {
-    if (date < feed.from || date > feed.to) continue;
+    if (date < feed.from || (feed.overlay && date > feed.to)) continue;
     const series = feed.series || feed.id;
     const prior = groups.get(series);
-    if (!prior || prior.from < feed.from) groups.set(series, feed);
+    if (!prior || prior.from < feed.from || (
+        prior.from === feed.from && feed.sourceId === series && prior.sourceId !== series
+    )) groups.set(series, feed);
   }
-  return [...groups.values()];
+  return [...groups.values()].filter(feed => date <= feed.to);
 }
 
 export function directJourneys(feeds, from, to, day, after = 0) {
