@@ -1,5 +1,5 @@
 import {clockSeconds, dateShift, directJourneys, feedsOnDay, japanNow, showTime} from './journeys.mjs?v=3';
-import {createJourneyMap, platformLabel} from './journey-map.mjs';
+import {createJourneyMap, platformLabel} from './journey-map.mjs?v=2';
 
 const el = id => document.getElementById(id);
 const state = {catalog: [], data: new Map(), revision: 0, current: true, result: [], choice: 0, limit: 4};
@@ -113,7 +113,7 @@ function saveQuery() {
 function empty(title, message, next) {
   const row = node('div', undefined, 'empty');
   row.append(node('strong', title), node('div', message));
-  if (next) row.append(button(prettyDate(next) + ' の便を見る →', 'text-button', () => {
+  if (next) row.append(button(prettyDate(next) + ' の便を見る', 'text-button', () => {
     state.current = false;
     el('date').value = next;
     el('time').value = '00:00';

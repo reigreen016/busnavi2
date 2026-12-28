@@ -84,7 +84,14 @@ export function createJourneyMap(L, loadGeometry) {
 
   const map = L.map(surface, {scrollWheelZoom: false, minZoom: 4, maxZoom: 19, zoomControl: false})
     .setView([34.397, 132.463], 14);
-  L.control.zoom({position: 'topright'}).addTo(map);
+  // Lucide plus and minus, see vendor/Lucide-LICENSE.
+  L.control.zoom({
+    position: 'topright',
+    zoomInText: '<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>',
+    zoomOutText: '<svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>',
+    zoomInTitle: '拡大',
+    zoomOutTitle: '縮小'
+  }).addTo(map);
   map.attributionControl.setPrefix('<a href="https://leafletjs.com/">Leaflet</a>');
   const routeLayer = L.layerGroup().addTo(map);
   const nearbyLayer = L.layerGroup().addTo(map);

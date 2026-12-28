@@ -38,13 +38,13 @@ main { padding-block: 18px 24px; }
   height: 39px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel);
 }
 .field select, .field input { width: 100%; padding: 5px 9px; }
-.swap { color: var(--blue); font-size: 18px; }
+.icon { width: 16px; height: 16px; flex: none; }
+.swap { display: grid; place-items: center; color: var(--blue); }
 .search-button {
   display: flex; align-items: center; justify-content: center; gap: 6px;
   padding-inline: 15px; border-color: var(--blue); background: var(--blue);
   color: white; font-size: 13px; white-space: nowrap;
 }
-.search-button svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 .search-options { grid-column: 1 / -1; display: flex; gap: 8px; align-items: start; justify-content: space-between; }
 .quick { display: flex; flex-wrap: wrap; gap: 2px 4px; }
 .quick button, .text-button, .map-tools button, .stop-link {
@@ -54,6 +54,8 @@ main { padding-block: 18px 24px; }
 .quick button.active, .quick button:hover, .swap:hover { background: var(--blue-wash); }
 .text-button { padding: 4px 0; font-size: 12px; white-space: nowrap; }
 .text-button:hover { text-decoration: underline; }
+.when-toggle { display: inline-flex; align-items: center; gap: 4px; }
+.when-toggle .icon { width: 13px; height: 13px; }
 .when { grid-column: 1 / -1; display: flex; align-items: end; flex-wrap: wrap; gap: 10px; padding-block: 4px; }
 .when .text-button { padding-block: 9px; }
 .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
@@ -121,6 +123,7 @@ main { padding-block: 18px 24px; }
 .map-base path[stroke-width="1.8"] { stroke-width: calc(1.8px * var(--base-stroke-scale, 1)); }
 .leaflet-container .leaflet-control-attribution { font-size: 10px; }
 .leaflet-div-icon { background: none; border: 0; }
+.leaflet-control-zoom .icon { vertical-align: middle; }
 .map-pin {
   display: grid; place-items: center; transform: translate(-50%, -50%); min-width: 30px; width: max-content;
   height: 30px; padding: 0 5px; border-radius: 30px; border: 2px solid white;
