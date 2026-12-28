@@ -93,7 +93,6 @@ main { padding-block: 18px 24px; }
 }
 .ride:hover, .ride[aria-pressed="true"] { background: var(--blue-wash); }
 .ride[aria-pressed="true"] { box-shadow: inset 2px 0 var(--blue); }
-.platform { font-variant-numeric: tabular-nums; }
 .ride-time { font-size: 24px; line-height: 1.1; font-weight: 500; }
 .ride-duration { text-align: right; font-size: 13px; }
 .ride-time small, .ride-duration small { display: block; color: var(--muted); font-size: 10px; line-height: 1.3; }
